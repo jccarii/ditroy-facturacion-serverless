@@ -1,0 +1,16 @@
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: ditroy-azurite
+    ports:
+      - '10000:10000'
+      - '10001:10001'
+      - '10002:10002'
+
+  frontend:
+    image: nginx:alpine
+    container_name: ditroy-frontend
+    ports:
+      - '3000:80'
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro

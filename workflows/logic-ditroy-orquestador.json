@@ -1,0 +1,65 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "functionEndpoint": {
+        "type": "string",
+        "defaultValue": "https://ditroy-func-prod.azurewebsites.net/api/comprobantes"
+      },
+      "functionKey": {
+        "type": "string",
+        "defaultValue": ""
+      }
+    },
+    "triggers": {
+      "When_a_HTTP_request_is_received": {
+        "type": "Request",
+        "kind": "Http",
+        "inputs": {
+          "method": "POST"
+        }
+      }
+    },
+    "actions": {
+      "Emitir_Comprobante_Function": {
+        "type": "Http",
+        "inputs": {
+          "method": "POST",
+          "uri": "@parameters('functionEndpoint')",
+          "headers": {
+            "Content-Type": "application/json",
+            "x-functions-key": "@parameters('functionKey')"
+          },
+          "body": "@triggerBody()"
+        },
+        "retryPolicy": {
+          "type": "exponential",
+          "interval": "PT5S",
+          "count": 3,
+          "minInterval": "PT5S",
+          "maxInterval": "PT30S"
+        }
+      },
+      "Responder_Al_Cliente": {
+        "type": "Response",
+        "runAfter": {
+          "Emitir_Comprobante_Function": ["Succeeded"]
+        },
+        "inputs": {
+          "statusCode": 201,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "@body('Emitir_Comprobante_Function')"
+        }
+      }
+    },
+    "outputs": {
+      "comprobanteEmitido": {
+        "type": "object",
+        "value": "@body('Emitir_Comprobante_Function')"
+      }
+    }
+  }
+}

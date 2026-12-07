@@ -1,0 +1,27 @@
+{
+  "name": "ditroy-facturacion-serverless",
+  "version": "1.0.0",
+  "description": "Proyecto final del curso de Servicios Cloud (UTP).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jccarii/ditroy-facturacion-serverless.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jccarii/ditroy-facturacion-serverless/issues"
+  },
+  "homepage": "https://github.com/jccarii/ditroy-facturacion-serverless#readme",
+  "dependencies": {
+    "@azure/cosmos": "^4.10.3"
+  }
+}

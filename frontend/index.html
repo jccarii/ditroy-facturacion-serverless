@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ditroy S.A.C. — Comprobantes Electrónicos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-fondo: #ffffff;
+        --color-texto: #161616;
+        --color-primario: #000000;
+        --color-acento: #404040;
+        --color-superficie: #ffffff;
+        --color-borde: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--color-fondo);
+        color: var(--color-texto);
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .classic-page {
+        max-width: 1160px;
+        margin: 36px auto 64px;
+        padding: 0 24px;
+      }
+
+      .letterhead {
+        background-color: var(--color-superficie);
+        border-top: 3px solid var(--color-primario);
+        border-bottom: 1px solid var(--color-borde);
+        padding: 22px 0;
+        margin-bottom: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .letterhead-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-acento);
+        margin-bottom: 6px;
+      }
+
+      .letterhead-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--color-primario);
+        line-height: 1.15;
+      }
+
+      .letterhead-sub {
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--color-acento);
+        margin-top: 6px;
+      }
+
+      .fiscal-box {
+        border: 2px solid var(--color-primario);
+        border-radius: 6px;
+        padding: 11px 18px;
+        min-width: 220px;
+        text-align: center;
+        background-color: var(--color-superficie);
+        box-shadow: 4px 4px 0px var(--color-primario);
+      }
+
+      .fiscal-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-acento);
+      }
+
+      .fiscal-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.98rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--color-primario);
+        margin-top: 3px;
+      }
+
+      .classic-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (max-width: 920px) {
+        .classic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .classic-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .sheet-card {
+        background-color: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: 10px;
+        padding: 22px 24px;
+      }
+
+      .sheet-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--color-borde);
+      }
+
+      .sheet-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--color-primario);
+      }
+
+      .sheet-note {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: var(--color-acento);
+        text-transform: uppercase;
+      }
+
+      .f-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .f-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .f-grid-2,
+        .f-grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-field label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-texto);
+      }
+
+      .form-field input,
+      .form-field select {
+        width: 100%;
+        padding: 10px 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.86rem;
+        color: var(--color-texto);
+        background-color: var(--color-fondo);
+        border: 1px solid var(--color-borde);
+        border-radius: 7px;
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .form-field input:focus,
+      .form-field select:focus {
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .line-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--color-borde);
+      }
+
+      .line-controls-caption {
+        font-size: 0.84rem;
+        color: var(--color-acento);
+      }
+
+      .entry-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .entry-box {
+        border: 1px solid var(--color-borde);
+        border-left: 3px solid var(--color-primario);
+        border-radius: 8px;
+        padding: 14px 16px;
+        background-color: var(--color-superficie);
+      }
+
+      .entry-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--color-acento);
+      }
+
+      .entry-cols {
+        display: grid;
+        grid-template-columns: 124px minmax(0, 1.5fr) 90px 134px;
+        gap: 12px;
+      }
+
+      @media (max-width: 720px) {
+        .entry-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .entry-subtotal {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--color-borde);
+        text-align: right;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        color: var(--color-acento);
+      }
+
+      .entry-subtotal strong {
+        color: var(--color-primario);
+      }
+
+      .totals-panel {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 2px dashed var(--color-borde);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .totals-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.86rem;
+        color: var(--color-acento);
+      }
+
+      .totals-row.final {
+        margin-top: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-top: 1px solid var(--color-primario);
+        border-bottom: 3px double var(--color-primario);
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--color-primario);
+      }
+
+      .btn-ed {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        border: 1px solid var(--color-borde);
+        border-radius: 7px;
+        padding: 9px 14px;
+        font-size: 0.76rem;
+        background-color: var(--color-fondo);
+        color: var(--color-primario);
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease,
+          opacity 0.15s ease;
+      }
+
+      .btn-ed:hover:not(:disabled) {
+        border-color: var(--color-primario);
+        background-color: var(--color-borde);
+      }
+
+      .btn-ed:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-ed.main {
+        background-color: var(--color-primario);
+        color: var(--color-fondo);
+        border-color: var(--color-primario);
+        padding: 12px 20px;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .btn-ed.main:hover:not(:disabled) {
+        background-color: var(--color-acento);
+        border-color: var(--color-acento);
+      }
+
+      .btn-ed.sm {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+      }
+
+      .actions-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .actions-line .btn-ed.main {
+        flex: 1 1 220px;
+      }
+
+      .receipt-status {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--color-borde);
+        color: var(--color-acento);
+        background-color: var(--color-fondo);
+      }
+
+      .receipt-status.done {
+        background-color: var(--color-primario);
+        color: var(--color-fondo);
+        border-color: var(--color-primario);
+      }
+
+      .receipt-status.error {
+        background-color: var(--color-fondo);
+        color: var(--color-primario);
+        border-color: var(--color-primario);
+      }
+
+      .stub-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .stub-item {
+        border: 1px solid var(--color-borde);
+        border-radius: 7px;
+        padding: 10px 12px;
+      }
+
+      .stub-item-k {
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-acento);
+      }
+
+      .stub-item-v {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--color-primario);
+        margin-top: 3px;
+        word-break: break-word;
+      }
+
+      .perforation {
+        border-top: 2px dashed var(--color-borde);
+        margin: 16px 0 4px;
+        padding-top: 14px;
+      }
+
+      .json-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--color-acento);
+      }
+
+      pre#resultado {
+        background-color: var(--color-fondo);
+        color: var(--color-texto);
+        border: 1px solid var(--color-borde);
+        border-radius: 8px;
+        padding: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        max-height: 400px;
+        overflow: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="classic-page">
+      <header class="letterhead">
+        <div>
+          <div class="letterhead-kicker">TALONARIO DE EMISIÓN ELECTRÓNICA</div>
+          <h1 class="letterhead-title">Ditroy S.A.C.</h1>
+          <p class="letterhead-sub">Registro de Boletas y Facturas</p>
+        </div>
+        <div class="fiscal-box">
+          <div class="fiscal-label">REGISTRO FISCAL</div>
+          <div class="fiscal-val">SERIE B001 / F001</div>
+        </div>
+      </header>
+
+      <div class="classic-grid">
+        <div class="classic-stack">
+          <section class="sheet-card">
+            <div class="sheet-head">
+              <h2 class="sheet-title">I. Enlace de Servicio</h2>
+              <span class="sheet-note">Function Key</span>
+            </div>
+            <div class="f-grid-2">
+              <div class="form-field">
+                <label for="apiUrl">URL del Endpoint</label>
+                <input
+                  id="apiUrl"
+                  name="apiUrl"
+                  type="url"
+                  value="https://ditroy-func-prod.azurewebsites.net/api/comprobantes"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="functionKey">key</label>
+                <input
+                  id="functionKey"
+                  name="functionKey"
+                  type="password"
+                  placeholder="Clave de acceso"
+                />
+              </div>
+            </div>
+          </section>
+
+          <form id="comprobanteForm" class="classic-stack" method="post" novalidate>
+            <section class="sheet-card">
+              <div class="sheet-head">
+                <h2 class="sheet-title">II. Datos del Comprobante</h2>
+                <span class="sheet-note">IGV 18%</span>
+              </div>
+
+              <div class="f-grid-2" style="margin-bottom: 16px">
+                <div class="form-field">
+                  <label for="localId">Establecimiento</label>
+                  <select id="localId" name="localId">
+                    <option value="LOCAL-01" selected>LOCAL-01 — Sede Principal</option>
+                    <option value="LOCAL-02">LOCAL-02 — Sucursal</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="tipoComprobante">Tipo de Comprobante</label>
+                  <select id="tipoComprobante" name="tipoComprobante">
+                    <option value="BOLETA" selected>BOLETA</option>
+                    <option value="FACTURA">FACTURA</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="f-grid-3">
+                <div class="form-field">
+                  <label for="tipoDoc">Tipo Doc.</label>
+                  <select id="tipoDoc" name="tipoDoc">
+                    <option value="DNI" selected>DNI</option>
+                    <option value="RUC">RUC</option>
+                    <option value="CE">CE</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="numeroDoc">Número</label>
+                  <input
+                    id="numeroDoc"
+                    name="numeroDoc"
+                    type="text"
+                    value="74859612"
+                    maxlength="15"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="nombreRazonSocial">Cliente / Razón Social</label>
+                  <input
+                    id="nombreRazonSocial"
+                    name="nombreRazonSocial"
+                    type="text"
+                    value="Cliente Minorista Demo"
+                    required
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section class="sheet-card">
+              <div class="sheet-head">
+                <h2 class="sheet-title">III. Detalle de Ítems</h2>
+                <span class="sheet-note">Cálculo en línea</span>
+              </div>
+
+              <div class="line-controls">
+                <span class="line-controls-caption">Precios unitarios incluyen IGV</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" id="btnEjemploFactura" class="btn-ed sm">
+                    Ejemplo Factura
+                  </button>
+                  <button type="button" id="btnAgregarItem" class="btn-ed sm">
+                    + Agregar ítem
+                  </button>
+                </div>
+              </div>
+
+              <div id="itemsContainer" class="entry-list">
+                <div class="entry-box" data-item-row>
+                  <div class="entry-top">
+                    <span class="item-index">LÍNEA 01</span>
+                  </div>
+                  <div class="entry-cols">
+                    <div class="form-field">
+                      <label for="codigoSku">SKU</label>
+                      <input
+                        id="codigoSku"
+                        name="codigoSku"
+                        type="text"
+                        value="CEL-A55-128"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="descripcion">Descripción</label>
+                      <input
+                        id="descripcion"
+                        name="descripcion"
+                        type="text"
+                        value="Smartphone Galaxy A55 128GB"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="cantidad">Cant.</label>
+                      <input
+                        id="cantidad"
+                        name="cantidad"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="precioUnitarioConIgv">P. Unit. IGV</label>
+                      <input
+                        id="precioUnitarioConIgv"
+                        name="precioUnitarioConIgv"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        value="1450.00"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="entry-subtotal">
+                    Subtotal: <strong class="linea-subtotal">S/ 1,450.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="totals-panel" aria-live="polite">
+                <div class="totals-row">
+                  <span>OP. GRAVADAS</span>
+                  <span id="resumenGravadas">S/ 1,228.81</span>
+                </div>
+                <div class="totals-row">
+                  <span>IGV (18%)</span>
+                  <span id="resumenIgv">S/ 221.19</span>
+                </div>
+                <div class="totals-row final">
+                  <span>TOTAL A PAGAR</span>
+                  <span id="resumenTotal">S/ 1,450.00</span>
+                </div>
+              </div>
+
+              <div class="actions-line">
+                <button type="submit" id="btnEmitir" class="btn-ed main">Emitir Comprobante</button>
+                <button type="button" id="btnLimpiar" class="btn-ed">Limpiar</button>
+              </div>
+            </section>
+          </form>
+        </div>
+
+        <aside class="sheet-card">
+          <div class="sheet-head">
+            <h2 class="sheet-title">IV. Constancia</h2>
+            <span id="estadoHttp" class="receipt-status">Pendiente</span>
+          </div>
+
+          <div class="stub-summary">
+            <div class="stub-item">
+              <div class="stub-item-k">Serie / Correlativo</div>
+              <div id="metaSerie" class="stub-item-v">—</div>
+            </div>
+            <div class="stub-item">
+              <div class="stub-item-k">Estado</div>
+              <div id="metaEstado" class="stub-item-v">—</div>
+            </div>
+            <div class="stub-item">
+              <div class="stub-item-k">Total</div>
+              <div id="metaTotal" class="stub-item-v">—</div>
+            </div>
+            <div class="stub-item">
+              <div class="stub-item-k">Blob XML</div>
+              <div id="metaBlob" class="stub-item-v">—</div>
+            </div>
+          </div>
+
+          <div class="perforation">
+            <div class="json-top">
+              <span>Respuesta JSON</span>
+              <button type="button" id="btnCopiarJson" class="btn-ed sm">Copiar</button>
+            </div>
+            <pre id="resultado">
+{ "estado": "LISTO", "mensaje": "Completa el formulario y pulsa Emitir Comprobante." }</pre
+            >
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const IGV_RATE = 0.18;
+        const form = document.getElementById('comprobanteForm');
+        const apiUrlInput = document.getElementById('apiUrl');
+        const functionKeyInput = document.getElementById('functionKey');
+        const btnEmitir = document.getElementById('btnEmitir');
+        const itemsContainer = document.getElementById('itemsContainer');
+        const btnAgregarItem = document.getElementById('btnAgregarItem');
+        const btnEjemploFactura = document.getElementById('btnEjemploFactura');
+        const btnLimpiar = document.getElementById('btnLimpiar');
+        const btnCopiarJson = document.getElementById('btnCopiarJson');
+        const localIdSelect = document.getElementById('localId');
+        const tipoComprobanteSelect = document.getElementById('tipoComprobante');
+        const tipoDocSelect = document.getElementById('tipoDoc');
+        const numeroDocInput = document.getElementById('numeroDoc');
+        const nombreInput = document.getElementById('nombreRazonSocial');
+        const resultadoPre = document.getElementById('resultado');
+        const estadoHttpBadge = document.getElementById('estadoHttp');
+        const metaSerie = document.getElementById('metaSerie');
+        const metaEstado = document.getElementById('metaEstado');
+        const metaTotal = document.getElementById('metaTotal');
+        const metaBlob = document.getElementById('metaBlob');
+
+        let extraItemCounter = 1;
+        let isSubmitting = false;
+
+        function formatSoles(amount) {
+          const safe = Number.isFinite(amount) ? amount : 0;
+          return (
+            'S/ ' +
+            safe.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })
+          );
+        }
+
+        function setBadge(text, mode) {
+          estadoHttpBadge.textContent = text;
+          estadoHttpBadge.classList.remove('done', 'error');
+          if (mode === 'done') estadoHttpBadge.classList.add('done');
+          if (mode === 'error') estadoHttpBadge.classList.add('error');
+        }
+
+        function recalcularTotales() {
+          const rows = itemsContainer.querySelectorAll('[data-item-row]');
+          let total = 0;
+
+          rows.forEach((row, idx) => {
+            const indexLabel = row.querySelector('.item-index');
+            if (indexLabel) {
+              indexLabel.textContent = 'LÍNEA ' + String(idx + 1).padStart(2, '0');
+            }
+
+            const cantInput = row.querySelector('input[name="cantidad"]');
+            const precioInput = row.querySelector('input[name="precioUnitarioConIgv"]');
+            const subtotalEl = row.querySelector('.linea-subtotal');
+
+            const cant = Math.max(0, Number(cantInput?.value || 0));
+            const precio = Math.max(0, Number(precioInput?.value || 0));
+            const subtotal = cant * precio;
+            total += subtotal;
+
+            if (subtotalEl) {
+              subtotalEl.textContent = formatSoles(subtotal);
+            }
+          });
+
+          const gravadas = total / (1 + IGV_RATE);
+          const igv = total - gravadas;
+
+          document.getElementById('resumenGravadas').textContent = formatSoles(gravadas);
+          document.getElementById('resumenIgv').textContent = formatSoles(igv);
+          document.getElementById('resumenTotal').textContent = formatSoles(total);
+        }
+
+        function construirPayload() {
+          const rows = Array.from(itemsContainer.querySelectorAll('[data-item-row]'));
+          const items = rows.map((row) => {
+            const codigoSku = row.querySelector('input[name="codigoSku"]')?.value.trim() || '';
+            const descripcion = row.querySelector('input[name="descripcion"]')?.value.trim() || '';
+            const cantidad = Math.max(
+              1,
+              parseInt(row.querySelector('input[name="cantidad"]')?.value || '1', 10),
+            );
+            const precioUnitarioConIgv = Math.max(
+              0.01,
+              Number(row.querySelector('input[name="precioUnitarioConIgv"]')?.value || 0),
+            );
+            const subtotalLinea = Number((cantidad * precioUnitarioConIgv).toFixed(2));
+            return {
+              codigoSku,
+              descripcion,
+              cantidad,
+              precioUnitarioConIgv,
+              subtotalLinea,
+            };
+          });
+
+          return {
+            localId: localIdSelect.value,
+            tipoComprobante: tipoComprobanteSelect.value,
+            cliente: {
+              tipoDoc: tipoDocSelect.value,
+              numeroDoc: numeroDocInput.value.trim(),
+              nombreRazonSocial: nombreInput.value.trim(),
+            },
+            items,
+          };
+        }
+
+        function aplicarConstancia(data, httpStatus) {
+          if (data && typeof data === 'object') {
+            if (data.serieCorrelativo) metaSerie.textContent = data.serieCorrelativo;
+            if (data.estado) metaEstado.textContent = data.estado;
+            if (typeof data.totalVenta === 'number') {
+              metaTotal.textContent = formatSoles(data.totalVenta);
+            }
+            if (data.blobXmlPath) metaBlob.textContent = data.blobXmlPath;
+          }
+
+          if (httpStatus === 201 || httpStatus === 200) {
+            setBadge(`HTTP ${httpStatus} OK`, 'done');
+          } else {
+            setBadge(`HTTP ${httpStatus}`, 'error');
+          }
+        }
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (isSubmitting) return;
+
+          const endpoint = apiUrlInput.value.trim();
+          if (!endpoint) {
+            setBadge('Falta URL', 'error');
+            resultadoPre.textContent = JSON.stringify(
+              { estado: 'ERROR', mensaje: 'Ingresa la URL del endpoint en el bloque I.' },
+              null,
+              2,
+            );
+            return;
+          }
+
+          const payload = construirPayload();
+          if (!payload.cliente.numeroDoc || !payload.cliente.nombreRazonSocial) {
+            setBadge('Datos incompletos', 'error');
+            resultadoPre.textContent = JSON.stringify(
+              { estado: 'ERROR', mensaje: 'Completa el número de documento y el cliente.' },
+              null,
+              2,
+            );
+            return;
+          }
+
+          const headers = {
+            'Content-Type': 'application/json',
+          };
+          const fnKey = functionKeyInput.value.trim();
+          if (fnKey) {
+            headers['x-functions-key'] = fnKey;
+          }
+
+          isSubmitting = true;
+          btnEmitir.disabled = true;
+          btnEmitir.textContent = 'Emitiendo...';
+          setBadge('Enviando...', null);
+          resultadoPre.textContent = JSON.stringify(
+            { estado: 'ENVIANDO', endpoint, payload },
+            null,
+            2,
+          );
+
+          try {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify(payload),
+            });
+
+            const rawText = await response.text();
+            let parsedBody;
+            try {
+              parsedBody = rawText ? JSON.parse(rawText) : { ok: response.ok };
+            } catch {
+              parsedBody = { rawResponse: rawText };
+            }
+
+            resultadoPre.textContent = JSON.stringify(parsedBody, null, 2);
+            aplicarConstancia(parsedBody, response.status);
+          } catch (err) {
+            setBadge('Error de Red / CORS', 'error');
+            resultadoPre.textContent = JSON.stringify(
+              {
+                estado: 'ERROR_RED',
+                mensaje:
+                  err instanceof Error ? err.message : 'No se pudo conectar con el endpoint.',
+                nota: 'Verifica la URL, la Function Key o la configuración CORS en Azure Function App.',
+              },
+              null,
+              2,
+            );
+          } finally {
+            isSubmitting = false;
+            btnEmitir.disabled = false;
+            btnEmitir.textContent = 'Emitir Comprobante';
+          }
+        });
+
+        function crearFilaExtra(data = {}) {
+          extraItemCounter += 1;
+          const n = extraItemCounter;
+          const row = document.createElement('div');
+          row.className = 'entry-box';
+          row.setAttribute('data-item-row', '');
+          row.innerHTML = `
+          <div class="entry-top">
+            <span class="item-index">LÍNEA </span>
+            <button type="button" class="btn-ed sm" data-remove-item>Quitar</button>
+          </div>
+          <div class="entry-cols">
+            <div class="form-field">
+              <label for="codigoSku_${n}">SKU</label>
+              <input id="codigoSku_${n}" name="codigoSku" type="text" value="${data.codigoSku || 'ACC-CASE-01'}" required />
+            </div>
+            <div class="form-field">
+              <label for="descripcion_${n}">Descripción</label>
+              <input id="descripcion_${n}" name="descripcion" type="text" value="${data.descripcion || 'Funda Protectora Reforzada'}" required />
+            </div>
+            <div class="form-field">
+              <label for="cantidad_${n}">Cant.</label>
+              <input id="cantidad_${n}" name="cantidad" type="number" min="1" step="1" value="${data.cantidad || 1}" required />
+            </div>
+            <div class="form-field">
+              <label for="precioUnitarioConIgv_${n}">P. Unit. IGV</label>
+              <input id="precioUnitarioConIgv_${n}" name="precioUnitarioConIgv" type="number" min="0.01" step="0.01" value="${data.precioUnitarioConIgv || 65.0}" required />
+            </div>
+          </div>
+          <div class="entry-subtotal">
+            Subtotal: <strong class="linea-subtotal">S/ 0.00</strong>
+          </div>
+        `;
+
+          row.querySelector('[data-remove-item]').addEventListener('click', () => {
+            row.remove();
+            recalcularTotales();
+          });
+
+          row.querySelectorAll('input').forEach((inp) => {
+            inp.addEventListener('input', recalcularTotales);
+          });
+
+          itemsContainer.appendChild(row);
+          recalcularTotales();
+        }
+
+        btnAgregarItem.addEventListener('click', () => crearFilaExtra());
+
+        tipoComprobanteSelect.addEventListener('change', () => {
+          if (tipoComprobanteSelect.value === 'FACTURA') {
+            tipoDocSelect.value = 'RUC';
+            if (numeroDocInput.value === '74859612') {
+              numeroDocInput.value = '20601234567';
+            }
+            if (nombreInput.value === 'Cliente Minorista Demo') {
+              nombreInput.value = 'Comercializadora Andina S.A.C.';
+            }
+          } else {
+            tipoDocSelect.value = 'DNI';
+            if (numeroDocInput.value === '20601234567') {
+              numeroDocInput.value = '74859612';
+            }
+            if (nombreInput.value === 'Comercializadora Andina S.A.C.') {
+              nombreInput.value = 'Cliente Minorista Demo';
+            }
+          }
+        });
+
+        btnEjemploFactura.addEventListener('click', () => {
+          tipoComprobanteSelect.value = 'FACTURA';
+          tipoDocSelect.value = 'RUC';
+          numeroDocInput.value = '20601234567';
+          nombreInput.value = 'Comercializadora Andina S.A.C.';
+          document.getElementById('codigoSku').value = 'CEL-A55-128';
+          document.getElementById('descripcion').value = 'Smartphone Galaxy A55 128GB';
+          document.getElementById('cantidad').value = '2';
+          document.getElementById('precioUnitarioConIgv').value = '1450.00';
+          recalcularTotales();
+        });
+
+        btnLimpiar.addEventListener('click', () => {
+          const extraRows = itemsContainer.querySelectorAll('[data-item-row]:not(:first-child)');
+          extraRows.forEach((r) => r.remove());
+          tipoComprobanteSelect.value = 'BOLETA';
+          tipoDocSelect.value = 'DNI';
+          numeroDocInput.value = '74859612';
+          nombreInput.value = 'Cliente Minorista Demo';
+          document.getElementById('codigoSku').value = 'CEL-A55-128';
+          document.getElementById('descripcion').value = 'Smartphone Galaxy A55 128GB';
+          document.getElementById('cantidad').value = '1';
+          document.getElementById('precioUnitarioConIgv').value = '1450.00';
+          setBadge('Pendiente', null);
+          metaSerie.textContent = '—';
+          metaEstado.textContent = '—';
+          metaTotal.textContent = '—';
+          metaBlob.textContent = '—';
+          resultadoPre.textContent = JSON.stringify(
+            { estado: 'REINICIADO', mensaje: 'Formulario restablecido.' },
+            null,
+            2,
+          );
+          recalcularTotales();
+        });
+
+        btnCopiarJson.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(resultadoPre.textContent || '');
+            btnCopiarJson.textContent = 'Copiado';
+            setTimeout(() => {
+              btnCopiarJson.textContent = 'Copiar';
+            }, 1500);
+          } catch {
+            btnCopiarJson.textContent = 'Error';
+            setTimeout(() => {
+              btnCopiarJson.textContent = 'Copiar';
+            }, 1500);
+          }
+        });
+
+        itemsContainer.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', recalcularTotales);
+        });
+
+        recalcularTotales();
+      })();
+    </script>
+  </body>
+</html>
